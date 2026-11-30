@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOON CRM · Workspace Colaborativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p: #6D28D9;
+  --p-hover: #5B21B6;
+  --pd: #2E1065;
+  --pl: #EDE9FE;
+  --pl-2: #DDD6FE;
+  --accent: #8B5CF6;
+  --bg: #F4F2FA;
+  --bg-elev: #FFFFFF;
+  --bg-sub: #FAF9FE;
+  --bg-col: #EBE6F7;
+  --tx: #18112B;
+  --mu: #645C7E;
+  --bd: #E4DFF2;
+  --bad: #DC2626;
+  --bad-bg: #FEE2E2;
+  --warn: #D97706;
+  --warn-bg: #FEF3C7;
+  --ok: #16A34A;
+  --ok-bg: #DCFCE7;
+  --info: #2563EB;
+  --info-bg: #DBEAFE;
+  --sh-sm: 0 1px 3px rgba(46,16,101,.06), 0 1px 2px rgba(46,16,101,.04);
+  --sh-md: 0 8px 24px rgba(46,16,101,.08), 0 2px 6px rgba(46,16,101,.04);
+  --sh-lg: 0 24px 56px rgba(30,14,64,.22);
+  --rad: 12px;
+  --rad-sm: 8px;
+  --side-bg: linear-gradient(180deg, #240E52 0%, #170836 100%);
+}
+[data-theme="dark"] {
+  --p: #8B5CF6;
+  --p-hover: #7C3AED;
+  --pd: #DDD6FE;
+  --pl: rgba(139,92,246,.18);
+  --pl-2: rgba(139,92,246,.28);
+  --bg: #0F0B1A;
+  --bg-elev: #1A142B;
+  --bg-sub: #221A36;
+  --bg-col: #161125;
+  --tx: #F3F0FF;
+  --mu: #9E94BA;
+  --bd: #2D2447;
+  --bad: #F87171;
+  --bad-bg: rgba(220,38,38,.2);
+  --warn: #FBBF24;
+  --warn-bg: rgba(217,119,6,.2);
+  --ok: #4ADE80;
+  --ok-bg: rgba(22,163,74,.2);
+  --info: #60A5FA;
+  --info-bg: rgba(37,99,235,.2);
+  --sh-sm: 0 1px 3px rgba(0,0,0,.35);
+  --sh-md: 0 8px 24px rgba(0,0,0,.45);
+  --sh-lg: 0 24px 60px rgba(0,0,0,.7);
+  --side-bg: linear-gradient(180deg, #160D2E 0%, #0B0718 100%);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--tx);
+  font: 14px/1.5 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.25); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124, 58, 237, 0.45); }
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--bd);
+  z-index: 20;
+  box-shadow: var(--sh-sm);
+}
+#burger {
+  border: 1px solid var(--bd);
+  background: var(--bg-sub);
+  color: var(--tx);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all .18s;
+}
+#burger:hover { background: var(--pl); color: var(--p); border-color: var(--p); }
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: .1em;
+  color: var(--pd);
+  user-select: none;
+}
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7C3AED, #4C1D95);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(109,40,217,.35);
+}
+#ttl {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tx);
+  border-left: 1px solid var(--bd);
+  padding-left: 14px;
+  margin-left: 4px;
+}
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-sub);
+  border: 1px solid var(--bd);
+  color: var(--mu);
+  cursor: pointer;
+  transition: all .18s;
+}
+.sync-pill:hover { border-color: var(--p); color: var(--p); }
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #9CA3AF; }
+.sync-dot.online { background: var(--ok); box-shadow: 0 0 0 3px var(--ok-bg); }
+.sync-dot.syncing { background: var(--warn); animation: pulse 1s infinite; }
+
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+.sp { flex: 1; }
+
+.search-box {
+  position: relative;
+  width: 240px;
+}
+.search-box svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mu);
+  pointer-events: none;
+}
+#q {
+  padding-left: 34px;
+  border-radius: 10px;
+  background: var(--bg-sub);
+  height: 38px;
+}
+
+/* Inputs & Buttons */
+input, select, textarea {
+  font: inherit;
+  color: var(--tx);
+  border: 1px solid var(--bd);
+  border-radius: var(--rad-sm);
+  padding: 9px 12px;
+  background: var(--bg-elev);
+  width: 100%;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--p);
+  box-shadow: 0 0 0 3px var(--pl);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: linear-gradient(135deg, var(--p), var(--p-hover));
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(109,40,217,.28);
+  transition: transform .12s, box-shadow .15s, filter .15s;
+  white-space: nowrap;
+}
+.btn:hover { filter: brightness(1.06); box-shadow: 0 5px 14px rgba(109,40,217,.38); }
+.btn:active { transform: translateY(1px); }
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bg-elev);
+  color: var(--tx);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 8px 13px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.ghost:hover { background: var(--pl); color: var(--p); border-color: var(--pl-2); }
+.ghost.bad { color: var(--bad); }
+.ghost.bad:hover { background: var(--bad-bg); border-color: var(--bad); }
+.ghost.sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+  background: var(--bg-elev);
+  color: var(--mu);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all .15s;
+}
+.icon-btn:hover { background: var(--pl); color: var(--p); border-color: var(--p); }
+
+/* Avatar & Team Stack */
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  border: 2px solid var(--bg-elev);
+  text-transform: uppercase;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar.sm { width: 22px; height: 22px; font-size: 10px; border-width: 1.5px; }
+.avatar-stack { display: flex; align-items: center; margin-right: 4px; }
+.avatar-stack .avatar { margin-left: -8px; }
+.avatar-stack .avatar:first-child { margin-left: 0; }
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--bd);
+  background: var(--bg-sub);
+  cursor: pointer;
+  transition: all .15s;
+}
+.user-chip:hover { border-color: var(--p); background: var(--pl); }
+.user-chip-info { text-align: left; line-height: 1.15; max-width: 130px; }
+.user-chip-info b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-chip-info small { font-size: 10.5px; color: var(--mu); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Layout & Sidebar */
+.layout { flex: 1; min-height: 0; display: flex; }
+#side {
+  width: 238px;
+  flex: none;
+  background: var(--side-bg);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width .22s cubic-bezier(.4,0,.2,1), padding .22s;
+}
+#side.closed { width: 0; padding-left: 0; padding-right: 0; }
+.side-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: rgba(255,255,255,.42);
+  padding: 10px 12px 4px;
+  white-space: nowrap;
+}
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: rgba(255,255,255,.76);
+  cursor: pointer;
+  text-align: left;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.tab svg { flex: none; opacity: .85; }
+.tab:hover { background: rgba(255,255,255,.09); color: #fff; }
+.tab.on {
+  background: linear-gradient(90deg, rgba(139,92,246,.38), rgba(139,92,246,.16));
+  color: #fff;
+  box-shadow: inset 3px 0 0 #A78BFA;
+}
+.badge {
+  margin-left: auto;
+  background: #EF4444;
+  color: #fff;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.side-card {
+  margin-top: auto;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  padding: 12px;
+  color: rgba(255,255,255,.85);
+  font-size: 12px;
+}
+.side-card b { display: block; color: #fff; margin-bottom: 4px; }
+
+#col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ban {
+  width: calc(100% - 36px);
+  margin: 12px 18px 0;
+  background: linear-gradient(90deg, var(--warn-bg), var(--pl));
+  color: var(--tx);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font: inherit;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+#main { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+/* KPI Strip & Dashboard */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  padding: 14px 18px 2px;
+}
+.kpi {
+  background: var(--bg-elev);
+  border: 1px solid var(--bd);
+  border-radius: var(--rad);
+  padding: 13px 16px;
+  box-shadow: var(--sh-sm);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kpi-ic {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.kpi small { display: block; color: var(--mu); font-size: 12px; font-weight: 600; }
+.kpi b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+
+/* Kanban Board */
+.board {
+  flex: 1;
+  display: flex;
+  gap: 14px;
+  padding: 12px 18px 18px;
+  overflow: auto;
+}
+.col {
+  width: 288px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  background: var(--bg-col);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  transition: outline .15s, background .15s;
+}
+.col.over { outline: 2px dashed var(--p); background: var(--pl); }
+.ch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 14px 8px;
+  flex-wrap: wrap;
+}
+.ch b { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.ch b::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+.ch .cnt {
+  background: var(--bg-elev);
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--pd);
+}
+.ch small { margin-left: auto; color: var(--mu); font-weight: 700; font-size: 12px; }
+.cards { flex: 1; overflow-y: auto; padding: 4px 10px 12px; min-height: 70px; }
+
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--bd);
+  border-left: 4px solid var(--c);
+  border-radius: 11px;
+  padding: 12px 13px;
+  margin-bottom: 9px;
+  cursor: grab;
+  box-shadow: var(--sh-sm);
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: var(--sh-md); }
+.card:active { cursor: grabbing; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card-top b { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.card-comp { color: var(--mu); font-size: 12.5px; margin-top: 2px; }
+.card-val { font-weight: 800; color: var(--pd); font-size: 13.5px; margin-top: 8px; }
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--bd);
+}
+.g-links { display: flex; gap: 4px; }
+.g-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--bd);
+  background: var(--bg-sub);
+  color: var(--mu);
+  display: inline-grid;
+  place-items: center;
+  text-decoration: none;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .14s;
+}
+.g-btn:hover { background: var(--pl); color: var(--p); border-color: var(--p); transform: scale(1.06); }
+
+/* Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--pl);
+  color: var(--pd);
+  white-space: nowrap;
+}
+.tag.late { background: var(--bad-bg); color: var(--bad); }
+.tag.today { background: var(--warn-bg); color: var(--warn); }
+.tag.ok { background: var(--ok-bg); color: var(--ok); }
+
+/* Wrap & Tables */
+.wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+  width: 100%;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.seg {
+  display: inline-flex;
+  background: var(--bg-elev);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--mu);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.seg button.on { background: var(--pl); color: var(--p); font-weight: 700; }
+
+.table-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  overflow: auto;
+  box-shadow: var(--sh-sm);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--bd); }
+th {
+  background: var(--bg-sub);
+  color: var(--mu);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+tbody tr { cursor: pointer; transition: background .12s; }
+tbody tr:hover { background: var(--bg-sub); }
+tbody tr:last-child td { border-bottom: 0; }
+
+/* Tasks */
+.rem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-elev);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border: 1px solid var(--bd);
+  box-shadow: var(--sh-sm);
+  cursor: pointer;
+  transition: transform .12s, border-color .12s;
+}
+.rem:hover { border-color: var(--p); transform: translateX(2px); }
+.rem > .rem-body { flex: 1; min-width: 0; }
+.rem input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--p); cursor: pointer; flex: none; }
+.rem.dn { opacity: .68; }
+.rem.dn b { text-decoration: line-through; color: var(--mu); }
+.x { border: 0; background: none; color: var(--mu); font-size: 16px; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.x:hover { color: var(--bad); background: var(--bad-bg); }
+
+/* Panels & Grid Cards */
+.grid-2 { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.panel {
+  background: var(--bg-elev);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--sh-sm);
+}
+.panel h4 { margin: 0 0 12px; font-size: 15px; color: var(--tx); display: flex; align-items: center; gap: 8px; }
+.funnel-row { margin-bottom: 10px; }
+.funnel-lbl { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+.funnel-bar { height: 9px; background: var(--bg-sub); border-radius: 999px; overflow: hidden; }
+.funnel-fill { height: 100%; border-radius: 999px; transition: width .35s ease; }
+
+/* Modals */
+dialog {
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  padding: 24px;
+  background: var(--bg-elev);
+  color: var(--tx);
+  width: min(540px, 94vw);
+  box-shadow: var(--sh-lg);
+}
+dialog::backdrop { background: rgba(15, 10, 30, .58); backdrop-filter: blur(4px); }
+dialog h3 { margin: 0 0 14px; color: var(--tx); font-size: 18px; display: flex; align-items: center; gap: 8px; }
+label { display: block; margin-bottom: 11px; font-weight: 600; font-size: 12.5px; color: var(--mu); }
+label input, label select, label textarea { margin-top: 5px; font-weight: 500; color: var(--tx); }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.acts { display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+#tdlg { width: min(660px, 96vw); max-height: 92vh; }
+h5 { margin: 16px 0 8px; color: var(--tx); font-size: 13px; font-weight: 700; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  padding: 3px 6px 3px 10px;
+  cursor: pointer;
+  background: var(--bg-sub);
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--mu);
+  transition: all .14s;
+}
+.chip.on { background: var(--pl); color: var(--pd); border-color: var(--p); }
+.st { border: 0; background: none; cursor: pointer; font-size: 16px; color: #C4B5E8; padding: 0 2px; }
+.st.on { color: #F59E0B; }
+.fl, .ck { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; background: var(--bg-sub); padding: 6px 10px; border-radius: 8px; }
+.ck input { width: 16px; height: 16px; accent-color: var(--p); }
+.cm { background: var(--bg-sub); border: 1px solid var(--bd); border-radius: 10px; padding: 9px 12px; margin-bottom: 7px; }
+.cm small { color: var(--mu); display: block; margin-bottom: 2px; }
+.mn { color: var(--p); font-weight: 700; background: var(--pl); padding: 0 4px; border-radius: 4px; }
+#sg div { padding: 7px 12px; cursor: pointer; border: 1px solid var(--bd); border-top: 0; background: var(--bg-elev); font-weight: 600; }
+#sg div:hover { background: var(--pl); color: var(--p); }
+
+/* Auth Gate (Gmail Login) */
+#authGate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(circle at 20% 20%, #3B1A78 0%, #14082E 55%, #090414 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#authGate[hidden] { display: none; }
+.auth-card {
+  width: min(440px, 100%);
+  background: rgba(255, 255, 255, .97);
+  color: #18112B;
+  border-radius: 22px;
+  padding: 32px 28px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  text-align: center;
+}
+.auth-card h2 { margin: 14px 0 6px; font-size: 24px; font-weight: 800; color: #1E1042; }
+.auth-card p { margin: 0 0 22px; color: #645C7E; font-size: 13.5px; }
+.google-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #fff;
+  color: #1F2937;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.05);
+  transition: all .15s;
+}
+.google-btn:hover { border-color: #6D28D9; background: #FAF8FF; box-shadow: 0 4px 12px rgba(109,40,217,.14); }
+.auth-sep { display: flex; align-items: center; gap: 10px; margin: 18px 0; color: #9CA3AF; font-size: 12px; font-weight: 600; }
+.auth-sep::before, .auth-sep::after { content: ""; flex: 1; height: 1px; background: #E5E7EB; }
+.auth-card input { background: #F9FAFB; color: #111827; border-color: #D1D5DB; }
+.auth-users { margin-top: 16px; text-align: left; }
+.auth-u-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  margin-top: 6px;
+  cursor: pointer;
+  transition: background .14s;
+}
+.auth-u-item:hover { background: #F3E8FF; border-color: #C084FC; }
+
+/* Code block for Apps Script */
+.code-box {
+  background: #120D24;
+  color: #E9D5FF;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  max-height: 200px;
+  overflow: auto;
+  white-space: pre;
+  line-height: 1.45;
+  border: 1px solid #3B1A78;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toast-msg {
+  background: #1E1042;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--sh-md);
+  border-left: 4px solid #A78BFA;
+  animation: slideIn .2s ease;
+}
+@keyframes slideIn { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+footer {
+  padding: 7px 18px;
+  font-size: 12px;
+  color: var(--mu);
+  background: var(--bg-elev);
+  border-top: 1px solid var(--bd);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 820px) {
+  .grid-2, .g2 { grid-template-columns: 1fr; }
+  .search-box { width: 100%; order: 10; }
+  header { flex-wrap: wrap; }
+  #side { position: fixed; top: 59px; bottom: 0; left: 0; z-index: 30; box-shadow: var(--sh-lg); }
+}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA DE ACCESO / CREACIÓN DE USUARIO CON GMAIL -->
+<div id="authGate" hidden>
+  <div class="auth-card">
+    <div class="logo-mark" style="margin:0 auto;width:48px;height:48px;border-radius:14px">
+      <svg width="26" height="26" viewBox="0 0 32 32"><path fill="#fff" d="M22 3a13.5 13.5 0 1 0 7 21A11 11 0 0 1 22 3z"/></svg>
+    </div>
+    <h2>MOON CRM</h2>
+    <p>Crea tu usuario con tu cuenta Gmail para gestionar clientes, compartir el CRM con tu equipo y vincular Google Workspace.</p>
+
+    <button type="button" class="google-btn" id="btnGooglePopup">
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Acceder con Google (OAuth Nube)
+    </button>
+
+    <div class="auth-sep">o registro directo con tu Gmail</div>
+
+    <form id="gmailRegForm" style="text-align:left">
+      <label style="color:#374151">Nombre completo
+        <input name="name" placeholder="Ej. Camila Rojas" required>
+      </label>
+      <label style="color:#374151">Correo de Gmail / Google Workspace
+        <input name="email" type="email" placeholder="tu.correo@gmail.com" required>
+      </label>
+      <label style="color:#374151">URL de CRM compartido <small style="font-weight:400;color:#6B7280">(opcional, si te invitaron)</small>
+        <input name="syncUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+      </label>
+      <button class="btn" style="width:100%;padding:11px;margin-top:4px">Crear usuario / Entrar al CRM</button>
+    </form>
+
+    <div id="savedAccounts" class="auth-users"></div>
+  </div>
+</div>
+
+<!-- CABECERA PRINCIPAL -->
+<header>
+  <button id="burger" aria-label="Menú" title="Mostrar/ocultar menú">☰</button>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg width="20" height="20" viewBox="0 0 32 32"><path fill="#fff" d="M22 3a13.5 13.5 0 1 0 7 21A11 11 0 0 1 22 3z"/></svg>
+    </div>
+    MOON
+  </div>
+  <span id="ttl">Ventas</span>
+
+  <button type="button" class="sync-pill" id="syncBtn" title="Estado de sincronización con Google">
+    <span class="sync-dot" id="syncDot"></span>
+    <span id="syncTxt">Modo Local</span>
+  </button>
+
+  <span class="sp"></span>
+
+  <div class="search-box" id="searchWrap">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="q" type="search" placeholder="Buscar cliente o empresa...">
+  </div>
+
+  <button class="btn" id="add">+ Cliente</button>
+
+  <div class="avatar-stack" id="teamStack" title="Usuarios con acceso a este CRM"></div>
+  <button class="ghost" id="btnShare" title="Invitar y compartir CRM con usuarios Gmail">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+    Compartir
+  </button>
+
+  <button class="icon-btn" id="themeBtn" title="Cambiar tema claro/oscuro">🌙</button>
+
+  <div class="user-chip" id="userMenuBtn" title="Cambiar de cuenta o cerrar sesión">
+    <div class="avatar" id="curAvatar">U</div>
+    <div class="user-chip-info">
+      <b id="curName">Usuario</b>
+      <small id="curEmail">correo@gmail.com</small>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav id="side">
+    <div class="side-lbl">Principal</div>
+    <button class="tab" data-v="dash">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Resumen
+    </button>
+    <button class="tab on" data-v="board">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg>
+      Ventas
+    </button>
+    <button class="tab" data-v="list">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Clientes
+    </button>
+    <button class="tab" data-v="rem">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Tareas
+      <span class="badge" id="bad" hidden></span>
+    </button>
+
+    <div class="side-lbl">Colaboración y Google</div>
+    <button class="tab" data-v="team">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Equipo y Accesos
+    </button>
+    <button class="tab" data-v="google">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      Vincular Google
+    </button>
+    <button class="tab" data-v="help">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Ayuda
+    </button>
+
+    <div class="side-card">
+      <b>Acciones de Datos</b>
+      <div style="display:grid;gap:6px;margin-top:8px">
+        <button type="button" class="ghost sm" id="xl" style="justify-content:flex-start;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.15)">📊 Exportar Excel (.xlsx)</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <button type="button" class="ghost sm" id="bk" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.15)">⬇ Respaldo</button>
+          <button type="button" class="ghost sm" id="rs" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.15)">⬆ Restaurar</button>
+        </div>
+      </div>
+      <input type="file" id="imp" accept=".json" hidden>
+    </div>
+  </nav>
+
+  <div id="col">
+    <div id="ban"></div>
+    <div id="main"></div>
+  </div>
+</div>
+
+<footer>
+  <span id="footLeft">MOON CRM Colaborativo · Conectado con herramientas de Google Workspace (Gmail, Calendar, Meet, Drive y Sheets).</span>
+  <span id="footRight">Sincronización lista</span>
+</footer>
+
+<!-- MODAL CLIENTE -->
+<dialog id="dlg">
+  <form id="f">
+    <h3 id="dt">Nuevo cliente</h3>
+    <div class="g2">
+      <label>Nombre completo *<input name="n" required placeholder="Ej. Martín Soto"></label>
+      <label>Empresa<input name="e" placeholder="Ej. Andina Solar SpA"></label>
+    </div>
+    <div class="g2">
+      <label>Correo (Gmail / Corporativo)<input name="m" type="email" placeholder="cliente@empresa.cl"></label>
+      <label>Teléfono / WhatsApp<input name="t" placeholder="+56 9 1234 5678"></label>
+    </div>
+    <div class="g2">
+      <label>Valor estimado (CLP)<input name="v" type="number" min="0" placeholder="0"></label>
+      <label>Etapa comercial<select name="s"></select></label>
+    </div>
+    <div class="g2">
+      <label>Ejecutivo asignado (Gmail)<select name="owner"></select></label>
+      <label>Carpeta / Doc Google Drive (URL)<input name="drive" type="url" placeholder="https://drive.google.com/..."></label>
+    </div>
+    <label>Notas y contexto<textarea name="o" rows="3" placeholder="Acuerdos, requerimientos, próximos pasos..."></textarea></label>
+
+    <div id="clientGoogleBar" style="display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:var(--bg-sub);border-radius:10px;border:1px solid var(--bd)" hidden>
+      <a id="cgMail" target="_blank" rel="noopener" class="ghost sm" style="text-decoration:none">✉️ Redactar en Gmail</a>
+      <a id="cgCal" target="_blank" rel="noopener" class="ghost sm" style="text-decoration:none">📅 Agendar Reunión (Calendar)</a>
+      <a href="https://meet.google.com/new" target="_blank" rel="noopener" class="ghost sm" style="text-decoration:none">🎥 Crear Google Meet</a>
+      <a id="cgDrive" target="_blank" rel="noopener" class="ghost sm" style="text-decoration:none" hidden>📁 Abrir Google Drive</a>
+    </div>
+
+    <div class="acts">
+      <button type="button" class="ghost bad" id="del">Eliminar</button>
+      <span class="sp"></span>
+      <button type="button" class="ghost" id="cx">Cancelar</button>
+      <button class="btn">Guardar cliente</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- MODAL TAREA -->
+<dialog id="tdlg">
+  <form id="tf">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+      <h3 id="tt" style="margin:0">Nueva tarea</h3>
+      <button type="button" class="ghost sm" id="btnTaskGCal" title="Crear evento en Google Calendar e invitar a los colaboradores">📅 Enviar a Google Calendar</button>
+    </div>
+    <div id="tb"></div>
+    <div class="acts">
+      <button type="button" class="ghost bad" id="tdel">Eliminar</button>
+      <span class="sp"></span>
+      <button type="button" class="ghost" id="tcx">Cancelar</button>
+      <button class="btn">Guardar tarea</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- MODAL COMPARTIR CRM -->
+<dialog id="shareDlg">
+  <h3>🤝 Compartir MOON CRM con tu equipo</h3>
+  <p style="color:var(--mu);font-size:13px;margin-top:0">Agrega los correos <b>@gmail.com</b> de las personas que crearon o crearán usuario para colaborar en este CRM.</p>
+
+  <form id="shareForm" style="display:grid;grid-template-columns:1fr 1.2fr auto auto;gap:8px;margin-bottom:14px">
+    <input name="n" placeholder="Nombre" required>
+    <input name="email" type="email" placeholder="usuario@gmail.com" required>
+    <select name="role" style="width:auto">
+      <option value="Editor">Editor</option>
+      <option value="Admin">Admin</option>
+      <option value="Lector">Lector</option>
+    </select>
+    <button class="btn">+ Invitar</button>
+  </form>
+
+  <div id="shareList" style="max-height:220px;overflow:auto;margin-bottom:14px"></div>
+
+  <div style="background:var(--bg-sub);border:1px solid var(--bd);border-radius:12px;padding:12px">
+    <b style="font-size:12.5px;display:block;margin-bottom:4px">🔗 Enlace / Estado de Nube Compartida</b>
+    <p style="margin:0 0 8px;font-size:12px;color:var(--mu)" id="shareCloudHint"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="ghost sm" id="btnCopyInvite">📋 Copiar invitación por Gmail</button>
+      <button type="button" class="ghost sm" id="btnGoGoogleCfg">⚙️ Configurar Google Cloud / Sheets</button>
+    </div>
+  </div>
+
+  <div class="acts">
+    <span class="sp"></span>
+    <button type="button" class="ghost" onclick="document.querySelector('#shareDlg').close()">Cerrar</button>
+  </div>
+</dialog>
+
+<!-- MODAL CUENTA DE USUARIO -->
+<dialog id="accountDlg">
+  <h3>👤 Tu Cuenta de MOON CRM</h3>
+  <div id="accBody"></div>
+  <div class="acts">
+    <button type="button" class="ghost bad" id="btnLogout">Cambiar usuario / Salir</button>
+    <span class="sp"></span>
+    <button type="button" class="ghost" onclick="document.querySelector('#accountDlg').close()">Cerrar</button>
+  </div>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   MOON CRM v2 · Colaborativo + Usuarios Gmail + Google Link
+   Compatible 100% con respaldos y datos de moon_crm_v1
+   ========================================================= */
+const K = 'moon_crm_v1';
+const K_USERS = 'moon_crm_users_v2';
+const K_CUR = 'moon_crm_current_user_v2';
+const K_CFG = 'moon_crm_google_cfg_v2';
+const K_THEME = 'moon_crm_theme_v2';
+
+const ST = [
+  ['Nuevo', '#8B5CF6'],
+  ['Contactado', '#6366F1'],
+  ['Reunión', '#0EA5E9'],
+  ['Propuesta', '#F59E0B'],
+  ['Ganado', '#16A34A'],
+  ['Perdido', '#94A3B8']
+];
+const REC = [['','No se repite'],['d','Cada día'],['w','Cada semana'],['m','Cada mes'],['y','Cada año']];
+const RC = Object.fromEntries(REC);
+const TI = {
+  dash: 'Resumen Ejecutivo',
+  board: 'Embudo de Ventas',
+  list: 'Directorio de Clientes',
+  rem: 'Gestión de Tareas',
+  team: 'Equipo y Accesos (Gmail)',
+  google: 'Vincular con Google',
+  help: 'Guía Rápida'
+};
+
+let D = { c: [], r: [], m: [], shared: [], updatedAt: '' };
+let users = [];
+let curUser = null;
+let gCfg = { scriptUrl: '', firebaseConfig: '', workspaceId: 'principal', autoSync: true };
+let view = 'board', q = '', stageFilter = 'all', taskFilter = 'pending', ed = null, drag = null, TK = null;
+let syncTimer = null, fbDb = null, fbAuth = null, fbUnsub = null;
+
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const clp = n => new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(n || 0);
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const fd = d => d ? d.split('-').reverse().join('/') : '';
+const nowS = () => new Date().toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' });
+const initials = n => (n || 'U').trim().split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase() || 'U';
+
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast-msg';
+  el.textContent = msg;
+  $('#toast').appendChild(el);
+  setTimeout(() => el.remove(), 3400);
+}
+
+/* Carga inicial */
+try { D = Object.assign(D, JSON.parse(localStorage.getItem(K)) || {}); } catch(e) {}
+try { users = JSON.parse(localStorage.getItem(K_USERS)) || []; } catch(e) {}
+try { curUser = JSON.parse(localStorage.getItem(K_CUR)) || null; } catch(e) {}
+try { gCfg = Object.assign(gCfg, JSON.parse(localStorage.getItem(K_CFG)) || {}); } catch(e) {}
+D.c = D.c || []; D.r = D.r || []; D.m = D.m || []; D.shared = D.shared || [];
+
+/* Si vienen URL params de invitación (?sync=...) */
+try {
+  const params = new URLSearchParams(location.search);
+  if (params.get('sync')) {
+    gCfg.scriptUrl = params.get('sync');
+    localStorage.setItem(K_CFG, JSON.stringify(gCfg));
+  }
+} catch(e) {}
+
+/* Tema */
+const savedTheme = localStorage.getItem(K_THEME) || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+$('#themeBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+$('#themeBtn').onclick = () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem(K_THEME, next);
+  $('#themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+};
+
+/* Permisos del usuario actual */
+function currentRole() {
+  if (!curUser) return 'Editor';
+  if (!D.shared.length) return 'Admin';
+  const entry = D.shared.find(x => (x.email || '').toLowerCase() === (curUser.email || '').toLowerCase());
+  return entry ? entry.role : 'Editor';
+}
+function canEdit() {
+  if (currentRole() === 'Lector') {
+    toast('🔒 Tu cuenta tiene permiso de solo lectura en este CRM.');
+    return false;
+  }
+  return true;
+}
+
+/* Asegurar que usuario Gmail esté sincronizado como miembro del equipo (D.m) y acceso (D.shared) */
+function syncMemberFromUser(u) {
+  if (!u || !u.email) return;
+  const em = u.email.toLowerCase().trim();
+  let m = D.m.find(x => (x.email || '').toLowerCase() === em || x.n.toLowerCase() === u.name.toLowerCase());
+  if (!m) {
+    m = { id: uid(), n: u.name, email: em, photo: u.photo || '' };
+    D.m.push(m);
+  } else {
+    m.email = em;
+    if (u.photo) m.photo = u.photo;
+  }
+  let sh = D.shared.find(x => (x.email || '').toLowerCase() === em);
+  if (!sh) {
+    D.shared.push({
+      id: m.id,
+      n: u.name,
+      email: em,
+      role: D.shared.length === 0 ? 'Admin' : 'Editor',
+      photo: u.photo || '',
+      joinedAt: today()
+    });
+  } else {
+    sh.n = u.name || sh.n;
+    if (u.photo) sh.photo = u.photo;
+  }
+}
+
+/* Guardar Local + Nube (Google Sheets Apps Script / Firebase) */
+function save(skipCloud = false) {
+  D.updatedAt = new Date().toISOString();
+  try {
+    localStorage.setItem(K, JSON.stringify(D));
+  } catch(e) {
+    toast('⚠️ Almacenamiento local lleno. Descarga un Respaldo.');
+  }
+  if (!skipCloud && gCfg.autoSync) scheduleCloudPush();
+}
+
+function setSyncUI(state, label) {
+  const dot = $('#syncDot'), txt = $('#syncTxt');
+  dot.className = 'sync-dot' + (state === 'online' ? ' online' : state === 'syncing' ? ' syncing' : '');
+  txt.textContent = label;
+  $('#footRight').textContent = 'Última actualización: ' + nowS();
+}
+
+function scheduleCloudPush() {
+  if (!gCfg.scriptUrl && !fbDb) {
+    setSyncUI('local', 'Modo Local');
+    return;
+  }
+  clearTimeout(syncTimer);
+  setSyncUI('syncing', 'Sincronizando...');
+  syncTimer = setTimeout(() => pushToCloud(), 700);
+}
+
+async function pushToCloud() {
+  if (fbDb) {
+    try {
+      const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+      await setDoc(doc(fbDb, 'moon_workspaces', gCfg.workspaceId || 'principal'), JSON.parse(JSON.stringify(D)));
+      setSyncUI('online', 'Firebase Google Cloud');
+    } catch (err) {
+      console.error(err);
+      setSyncUI('local', 'Error Firebase');
+    }
+  }
+  if (gCfg.scriptUrl) {
+    try {
+      setSyncUI('syncing', 'Guardando en Google...');
+      const res = await fetch(gCfg.scriptUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'save', user: curUser, data: D })
+      });
+      const j = await res.json();
+      if (j.ok) setSyncUI('online', 'Google Sheets Conectado');
+      else throw new Error(j.error || 'Error');
+    } catch (err) {
+      console.warn('Sync warning:', err);
+      setSyncUI('local', 'Sin conexión a Google');
+    }
+  }
+}
+
+async function pullFromCloud(silent = false) {
+  if (!gCfg.scriptUrl) return;
+  try {
+    setSyncUI('syncing', 'Cargando de Google...');
+    const res = await fetch(gCfg.scriptUrl + (gCfg.scriptUrl.includes('?') ? '&' : '?') + 't=' + Date.now());
+    const j = await res.json();
+    if (j.ok && j.data && Array.isArray(j.data.c)) {
+      const allowed = (j.data.shared || []).map(x => (x.email || '').toLowerCase());
+      if (curUser && allowed.length && !allowed.includes(curUser.email.toLowerCase())) {
+        toast('⛔ El correo ' + curUser.email + ' aún no ha sido invitado a este CRM compartido.');
+        setSyncUI('local', 'Acceso pendiente');
+        return;
+      }
+      D = Object.assign({ c: [], r: [], m: [], shared: [] }, j.data);
+      if (curUser) syncMemberFromUser(curUser);
+      save(true);
+      render();
+      setSyncUI('online', 'Google Sheets Conectado');
+      if (!silent) toast('☁️ Datos sincronizados con Google Sheets.');
+    } else {
+      await pushToCloud();
+    }
+  } catch (err) {
+    setSyncUI('local', 'Modo Local (Offline)');
+    if (!silent) toast('⚠️ No se pudo conectar con la URL de Google Apps Script.');
+  }
+}
+
+/* Inicializar Firebase si el usuario configuró credenciales */
+async function initFirebaseIfConfigured() {
+  if (!gCfg.firebaseConfig) return false;
+  try {
+    const cfg = typeof gCfg.firebaseConfig === 'string' ? JSON.parse(gCfg.firebaseConfig) : gCfg.firebaseConfig;
+    const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+    const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+    const { getFirestore, doc, onSnapshot } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+    const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+    fbAuth = getAuth(app);
+    fbDb = getFirestore(app);
+    if (fbUnsub) fbUnsub();
+    fbUnsub = onSnapshot(doc(fbDb, 'moon_workspaces', gCfg.workspaceId || 'principal'), snap => {
+      if (snap.exists()) {
+        const remote = snap.data();
+        if (remote.updatedAt !== D.updatedAt) {
+          D = Object.assign({ c: [], r: [], m: [], shared: [] }, remote);
+          save(true);
+          render();
+        }
+        setSyncUI('online', 'Firebase Tiempo Real');
+      }
+    });
+    return true;
+  } catch (e) {
+    console.warn('Firebase config inválida:', e);
+    return false;
+  }
+}
+
+/* =========================================================
+   SISTEMA DE AUTENTICACIÓN GMAIL Y MULTIUSUARIO
+   ========================================================= */
+function renderAuthGate() {
+  if (curUser) {
+    $('#authGate').hidden = true;
+    $('#curName').textContent = curUser.name;
+    $('#curEmail').textContent = curUser.email;
+    $('#curAvatar').innerHTML = curUser.photo ? `<img src="${esc(curUser.photo)}" alt="">` : esc(initials(curUser.name));
+    syncMemberFromUser(curUser);
+    save(true);
+    renderTeamStack();
+    return;
+  }
+  $('#authGate').hidden = false;
+  if (gCfg.scriptUrl) $('#gmailRegForm').elements.syncUrl.value = gCfg.scriptUrl;
+  $('#savedAccounts').innerHTML = users.length
+    ? `<small style="color:#6B7280;font-weight:700">Cuentas Gmail registradas en este navegador:</small>` +
+      users.map(u => `
+        <div class="auth-u-item" data-login="${esc(u.email)}">
+          <div class="avatar">${u.photo ? `<img src="${esc(u.photo)}">` : esc(initials(u.name))}</div>
+          <div style="flex:1;min-width:0">
+            <b style="display:block;font-size:13px">${esc(u.name)}</b>
+            <small style="color:#6B7280">${esc(u.email)}</small>
+          </div>
+          <span style="color:#6D28D9;font-weight:700;font-size:12px">Entrar →</span>
+        </div>`).join('')
+    : '';
+}
+
+function loginWithProfile(profile, syncUrlOptional) {
+  const email = profile.email.trim().toLowerCase();
+  const userObj = {
+    id: profile.id || uid(),
+    name: profile.name.trim(),
+    email,
+    photo: profile.photo || '',
+    provider: profile.provider || 'gmail'
+  };
+  const idx = users.findIndex(x => x.email === email);
+  if (idx >= 0) users[idx] = Object.assign(users[idx], userObj);
+  else users.push(userObj);
+  curUser = userObj;
+  localStorage.setItem(K_USERS, JSON.stringify(users));
+  localStorage.setItem(K_CUR, JSON.stringify(curUser));
+
+  if (syncUrlOptional && syncUrlOptional.trim()) {
+    gCfg.scriptUrl = syncUrlOptional.trim();
+    localStorage.setItem(K_CFG, JSON.stringify(gCfg));
+  }
+  syncMemberFromUser(curUser);
+  renderAuthGate();
+  save();
+  render();
+  if (gCfg.scriptUrl) pullFromCloud();
+  toast('👋 Bienvenido/a, ' + curUser.name);
+}
+
+$('#gmailRegForm').onsubmit = e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  const email = f.email.value.trim().toLowerCase();
+  if (!email.includes('@')) { toast('Ingresa un correo válido.'); return; }
+  loginWithProfile({ name: f.name.value, email, provider: 'gmail' }, f.syncUrl.value);
+};
+
+$('#savedAccounts').onclick = e => {
+  const item = e.target.closest('[data-login]');
+  if (!item) return;
+  const u = users.find(x => x.email === item.dataset.login);
+  if (u) loginWithProfile(u);
+};
+
+$('#btnGooglePopup').onclick = async () => {
+  if (gCfg.firebaseConfig) {
+    const ok = await initFirebaseIfConfigured();
+    if (ok && fbAuth) {
+      try {
+        const { GoogleAuthProvider, signInWithPopup } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+        const res = await signInWithPopup(fbAuth, new GoogleAuthProvider());
+        loginWithProfile({
+          name: res.user.displayName || res.user.email.split('@')[0],
+          email: res.user.email,
+          photo: res.user.photoURL || '',
+          provider: 'google-oauth'
+        });
+        return;
+      } catch (err) {
+        toast('⚠️ No se pudo abrir Google OAuth: ' + (err.code || err.message));
+      }
+    }
+  }
+  toast('💡 Completa tu nombre y Gmail abajo (o activa Firebase OAuth en "Vincular Google" para inicio en 1 clic).');
+  $('#gmailRegForm').elements.name.focus();
+};
+
+$('#userMenuBtn').onclick = () => {
+  if (!curUser) { renderAuthGate(); return; }
+  $('#accBody').innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-sub);border-radius:12px;border:1px solid var(--bd);margin-bottom:12px">
+      <div class="avatar" style="width:46px;height:46px;font-size:16px">${curUser.photo ? `<img src="${esc(curUser.photo)}">` : esc(initials(curUser.name))}</div>
+      <div>
+        <b style="font-size:15px">${esc(curUser.name)}</b>
+        <div style="color:var(--mu);font-size:13px">${esc(curUser.email)}</div>
+        <span class="tag" style="margin-top:4px">Rol: ${esc(currentRole())}</span>
+      </div>
+    </div>
+    <p style="font-size:12.5px;color:var(--mu);margin:0">Puedes cambiar de usuario en este equipo o compartir el CRM con otras cuentas de Gmail desde el botón <b>Compartir</b>.</p>
+  `;
+  $('#accountDlg').showModal();
+};
+
+$('#btnLogout').onclick = () => {
+  curUser = null;
+  localStorage.removeItem(K_CUR);
+  $('#accountDlg').close();
+  renderAuthGate();
+};
+
+function renderTeamStack() {
+  const list = D.shared.length ? D.shared : D.m;
+  $('#teamStack').innerHTML = list.slice(0, 5).map(u =>
+    `<div class="avatar sm" title="${esc(u.n)} (${esc(u.email || 'Equipo')})">${u.photo ? `<img src="${esc(u.photo)}">` : esc(initials(u.n))}</div>`
+  ).join('') + (list.length > 5 ? `<div class="avatar sm">+${list.length - 5}</div>` : '');
+}
+
+/* =========================================================
+   HELPERS DE ENLACES CON GOOGLE WORKSPACE
+   ========================================================= */
+function gmailComposeUrl(to, subject = '', body = '') {
+  const p = new URLSearchParams({ view: 'cm', fs: '1', to: to || '', su: subject, body });
+  return `https://mail.google.com/mail/?${p.toString()}`;
+}
+
+function gcalEventUrl({ title, date, details = '', guests = [] }) {
+  const d = (date || today()).replace(/-/g, '');
+  const nextDayDate = new Date((date || today()) + 'T12:00:00');
+  nextDayDate.setDate(nextDayDate.getDate() + 1);
+  const dEnd = new Date(nextDayDate - nextDayDate.getTimezoneOffset() * 6e4).toISOString().slice(0, 10).replace(/-/g, '');
+  const p = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: title || 'Seguimiento MOON CRM',
+    dates: `${d}/${dEnd}`,
+    details: details + '\n\n— Creado desde MOON CRM'
+  });
+  const cleanGuests = guests.filter(Boolean).join(',');
+  if (cleanGuests) p.set('add', cleanGuests);
+  return `https://calendar.google.com/calendar/render?${p.toString()}`;
+}
+
+/* =========================================================
+   VISTAS PRINCIPALES DEL CRM
+   ========================================================= */
+const cname = id => (D.c.find(x => x.id == id) || {}).n || '';
+const cobj = id => D.c.find(x => x.id == id) || null;
+const mn = id => (D.m.find(x => x.id == id) || {}).n || '';
+const mobj = id => D.m.find(x => x.id == id) || null;
+const match = c => !q || [c.n, c.e, c.m, c.t, c.o].join(' ').toLowerCase().includes(q);
+const nextR = id => D.r.filter(r => r.c == id && !r.done).sort((a, b) => a.d > b.d ? 1 : -1)[0];
+
+$('#f').s.innerHTML = ST.map((s, i) => `<option value="${i}">${s[0]}</option>`).join('');
+
+function kpiStripHTML() {
+  const activePipeline = D.c.filter(c => c.s < 4).reduce((a, c) => a + (+c.v || 0), 0);
+  const wonValue = D.c.filter(c => c.s == 4).reduce((a, c) => a + (+c.v || 0), 0);
+  const closedCount = D.c.filter(c => c.s == 4 || c.s == 5).length;
+  const winRate = closedCount ? Math.round((D.c.filter(c => c.s == 4).length / closedCount) * 100) : 0;
+  const dueTasks = D.r.filter(r => !r.done && r.d <= today()).length;
+
+  return `<div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-ic" style="background:var(--pl);color:var(--p)">💼</div>
+      <div><small>Pipeline Activo</small><b>${clp(activePipeline)}</b></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-ic" style="background:var(--ok-bg);color:var(--ok)">🏆</div>
+      <div><small>Ventas Ganadas</small><b>${clp(wonValue)}</b></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-ic" style="background:var(--info-bg);color:var(--info)">📈</div>
+      <div><small>Tasa de Cierre · Clientes</small><b>${winRate}% · ${D.c.length}</b></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-ic" style="background:${dueTasks ? 'var(--bad-bg)' : 'var(--ok-bg)'};color:${dueTasks ? 'var(--bad)' : 'var(--ok)'}">⏰</div>
+      <div><small>Tareas Hoy / Vencidas</small><b>${dueTasks} pendiente${dueTasks === 1 ? '' : 's'}</b></div>
+    </div>
+  </div>`;
+}
+
+function card(c) {
+  const n = nextR(c.id);
+  const ow = D.shared.find(u => u.email === c.owner) || D.m.find(u => u.id === c.owner || u.email === c.owner);
+  const calUrl = gcalEventUrl({
+    title: `Reunión con ${c.n}${c.e ? ' (' + c.e + ')' : ''}`,
+    date: n ? n.d : today(),
+    details: c.o || `Seguimiento comercial por ${clp(c.v || 0)}`,
+    guests: [c.m, curUser ? curUser.email : '']
+  });
+  return `<div class="card" draggable="true" data-id="${c.id}" style="--c:${ST[c.s][1]}">
+    <div class="card-top">
+      <div>
+        <b>${esc(c.n)}</b>
+        ${c.e ? `<div class="card-comp">${esc(c.e)}</div>` : ''}
+      </div>
+      ${ow ? `<div class="avatar sm" title="Asignado a ${esc(ow.n)}">${esc(initials(ow.n))}</div>` : ''}
+    </div>
+    ${c.v ? `<div class="card-val">${clp(c.v)}</div>` : ''}
+    <div class="card-foot">
+      <div class="g-links" data-stop="1">
+        ${c.m ? `<a class="g-btn" href="${esc(gmailComposeUrl(c.m, 'Propuesta / Seguimiento - ' + (c.e || c.n)))}" target="_blank" rel="noopener" title="Enviar Gmail a ${esc(c.m)}">✉️</a>` : ''}
+        <a class="g-btn" href="${esc(calUrl)}" target="_blank" rel="noopener" title="Agendar en Google Calendar">📅</a>
+        ${c.drive ? `<a class="g-btn" href="${esc(c.drive)}" target="_blank" rel="noopener" title="Abrir carpeta Google Drive">📁</a>` : ''}
+      </div>
+      ${n ? `<span class="tag ${n.d < today() ? 'late' : n.d == today() ? 'today' : ''}">${fd(n.d)}</span>` : '<span style="font-size:11px;color:var(--mu)">Sin tarea</span>'}
+    </div>
+  </div>`;
+}
+
+function board() {
+  return kpiStripHTML() + `<div class="board">` + ST.map((s, i) => {
+    const cs = D.c.filter(c => c.s == i && match(c));
+    return `<div class="col" data-s="${i}">
+      <div class="ch" style="--c:${s[1]}">
+        <b>${s[0]}</b>
+        <span class="cnt">${cs.length}</span>
+        <small>${clp(cs.reduce((a, c) => a + (+c.v || 0), 0))}</small>
+      </div>
+      <div class="cards">${cs.map(card).join('') || `<div style="padding:18px 8px;text-align:center;color:var(--mu);font-size:12px">Arrastra clientes aquí</div>`}</div>
+    </div>`;
+  }).join('') + `</div>`;
+}
+
+function dashView() {
+  const maxStageVal = Math.max(1, ...ST.map((_, i) => D.c.filter(c => c.s == i).reduce((a, c) => a + (+c.v || 0), 0)));
+  const upcoming = D.r.filter(r => !r.done).sort((a, b) => a.d > b.d ? 1 : -1).slice(0, 6);
+  return `<div class="wrap">
+    ${kpiStripHTML().replace('padding: 14px 18px 2px', 'padding:0;margin-bottom:18px')}
+    <div class="grid-2" style="margin-top:16px">
+      <div class="panel">
+        <h4>📊 Valor por Etapa del Embudo</h4>
+        ${ST.map((s, i) => {
+          const cs = D.c.filter(c => c.s == i);
+          const sum = cs.reduce((a, c) => a + (+c.v || 0), 0);
+          const pct = Math.round((sum / maxStageVal) * 100);
+          return `<div class="funnel-row">
+            <div class="funnel-lbl">
+              <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${s[1]};margin-right:6px"></span>${s[0]} (${cs.length})</span>
+              <b>${clp(sum)}</b>
+            </div>
+            <div class="funnel-bar"><div class="funnel-fill" style="width:${Math.max(pct, cs.length ? 4 : 0)}%;background:${s[1]}"></div></div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="panel">
+        <h4>🗓️ Próximas Tareas y Reuniones</h4>
+        ${upcoming.length ? upcoming.map(r => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)">
+            <div style="min-width:0">
+              <b style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.x)}</b>
+              <small style="color:var(--mu)">${esc(cname(r.c) || 'General')}${r.resp ? ' · ★ ' + esc(mn(r.resp)) : ''}</small>
+            </div>
+            <span class="tag ${r.d < today() ? 'late' : r.d == today() ? 'today' : ''}">${fd(r.d)}</span>
+          </div>`).join('') : `<p style="color:var(--mu);font-size:13px">No hay tareas pendientes. ¡Excelente trabajo!</p>`}
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <a href="https://calendar.google.com" target="_blank" rel="noopener" class="ghost sm" style="text-decoration:none">📅 Abrir Google Calendar</a>
+          <a href="https://mail.google.com" target="_blank" rel="noopener" class="ghost sm" style="text-decoration:none">✉️ Abrir Gmail</a>
+          <a href="https://meet.google.com/new" target="_blank" rel="noopener" class="ghost sm" style="text-decoration:none">🎥 Nueva sala Meet</a>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function list() {
+  const cs = D.c.filter(c => match(c) && (stageFilter === 'all' || c.s == +stageFilter));
+  return `<div class="wrap">
+    <div class="toolbar">
+      <div class="seg">
+        <button type="button" class="${stageFilter === 'all' ? 'on' : ''}" data-sf="all">Todos (${D.c.length})</button>
+        ${ST.map((s, i) => `<button type="button" class="${stageFilter == String(i) ? 'on' : ''}" data-sf="${i}">${s[0]}</button>`).join('')}
+      </div>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr><th>Cliente</th><th>Empresa</th><th>Contacto</th><th>Etapa</th><th>Valor</th><th>Ejecutivo</th><th>Google</th></tr>
+        </thead>
+        <tbody>
+          ${cs.map(c => {
+            const calUrl = gcalEventUrl({ title: 'Reunión con ' + c.n, date: today(), details: c.o || '', guests: [c.m] });
+            return `<tr data-id="${c.id}">
+              <td><b>${esc(c.n)}</b></td>
+              <td>${esc(c.e || '—')}</td>
+              <td>
+                ${c.m ? `<div>${esc(c.m)}</div>` : ''}
+                ${c.t ? `<small style="color:var(--mu)">${esc(c.t)}</small>` : ''}
+              </td>
+              <td><span class="tag" style="background:${ST[c.s][1]}26;color:${ST[c.s][1]}">${ST[c.s][0]}</span></td>
+              <td><b>${c.v ? clp(c.v) : '—'}</b></td>
+              <td><small style="color:var(--mu)">${esc(c.owner || '—')}</small></td>
+              <td data-stop="1">
+                <div class="g-links">
+                  ${c.m ? `<a class="g-btn" href="${esc(gmailComposeUrl(c.m, 'Contacto - ' + (c.e || c.n)))}" target="_blank" rel="noopener" title="Redactar Gmail">✉️</a>` : ''}
+                  <a class="g-btn" href="${esc(calUrl)}" target="_blank" rel="noopener" title="Agendar en Google Calendar">📅</a>
+                  ${c.drive ? `<a class="g-btn" href="${esc(c.drive)}" target="_blank" rel="noopener" title="Carpeta Drive">📁</a>` : ''}
+                </div>
+              </td>
+            </tr>`;
+          }).join('') || `<tr><td colspan="7" style="text-align:center;color:var(--mu);padding:28px">No se encontraron clientes. Crea uno nuevo con «+ Cliente».</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function nd(d, r) {
+  const t = new Date(d + 'T12:00:00');
+  if (r == 'd') t.setDate(t.getDate() + 1);
+  if (r == 'w') t.setDate(t.getDate() + 7);
+  if (r == 'm') t.setMonth(t.getMonth() + 1);
+  if (r == 'y') t.setFullYear(t.getFullYear() + 1);
+  return new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+}
+
+function done(id, v) {
+  if (!canEdit()) { render(); return; }
+  const r = D.r.find(x => x.id == id);
+  if (!r) return;
+  if (v && r.rec) {
+    let d = r.d || today();
+    do { d = nd(d, r.rec); } while (d <= today());
+    r.d = d;
+    (r.k || []).forEach(k => k.v = false);
+    toast('↻ Tarea recurrente reprogramada para el ' + fd(d));
+  } else {
+    r.done = v;
+  }
+  save();
+  render();
+}
+
+function taskGCalLink(r) {
+  const cl = cobj(r.c);
+  const memberEmails = (r.m || []).map(id => (mobj(id) || {}).email).filter(Boolean);
+  if (cl && cl.m) memberEmails.push(cl.m);
+  return gcalEventUrl({
+    title: r.x + (cl ? ` · ${cl.n}` : ''),
+    date: r.d || today(),
+    details: `Cliente: ${cl ? cl.n : 'Sin cliente'}\nChecklist: ${(r.k || []).map(k => (k.v ? '[x] ' : '[ ] ') + k.t).join(', ')}`,
+    guests: memberEmails
+  });
+}
+
+function rems() {
+  const t = today();
+  const myMember = curUser ? D.m.find(m => (m.email || '').toLowerCase() === curUser.email.toLowerCase()) : null;
+  let items = D.r.slice().sort((a, b) => (a.d || '9999') > (b.d || '9999') ? 1 : -1);
+
+  if (taskFilter === 'pending') items = items.filter(r => !r.done);
+  if (taskFilter === 'mine') items = items.filter(r => !r.done && myMember && (r.resp == myMember.id || (r.m || []).includes(myMember.id)));
+  if (taskFilter === 'late') items = items.filter(r => !r.done && r.d <= t);
+  if (taskFilter === 'done') items = items.filter(r => r.done);
+
+  const row = r => {
+    const lt = !r.done && r.d && r.d < t, td = !r.done && r.d == t, k = r.k || [];
+    const meta = [
+      cname(r.c),
+      r.resp ? '★ ' + mn(r.resp) : '',
+      k.length ? `☑️ ${k.filter(i => i.v).length}/${k.length}` : '',
+      (r.f || []).length ? `📎 ${r.f.length}` : '',
+      (r.o || []).length ? `💬 ${r.o.length}` : '',
+      r.rec ? '↻ ' + RC[r.rec] : ''
+    ].filter(Boolean).join(' · ');
+
+    return `<div class="rem ${r.done ? 'dn' : ''}" data-t="${r.id}">
+      <input type="checkbox" data-r="${r.id}" ${r.done ? 'checked' : ''}>
+      <div class="rem-body">
+        <b>${esc(r.x)}</b>
+        <div style="color:var(--mu);font-size:12.5px">${esc(meta || 'Sin detalles adicionales')}</div>
+      </div>
+      <div class="g-links" data-stop="1">
+        <a class="g-btn" href="${esc(taskGCalLink(r))}" target="_blank" rel="noopener" title="Enviar evento e invitaciones a Google Calendar">📅</a>
+      </div>
+      <span class="tag ${lt ? 'late' : td ? 'today' : ''}">${lt ? 'Vencida ' : td ? 'Hoy ' : ''}${r.d ? fd(r.d) : 'Sin fecha'}</span>
+      <button class="x" data-rd="${r.id}" title="Eliminar">✕</button>
+    </div>`;
+  };
+
+  return `<div class="wrap">
+    <div class="toolbar">
+      <div class="seg">
+        <button type="button" class="${taskFilter === 'pending' ? 'on' : ''}" data-tf="pending">Pendientes (${D.r.filter(r => !r.done).length})</button>
+        <button type="button" class="${taskFilter === 'mine' ? 'on' : ''}" data-tf="mine">Mis Tareas</button>
+        <button type="button" class="${taskFilter === 'late' ? 'on' : ''}" data-tf="late">Hoy / Vencidas</button>
+        <button type="button" class="${taskFilter === 'done' ? 'on' : ''}" data-tf="done">Completadas (${D.r.filter(r => r.done).length})</button>
+      </div>
+    </div>
+    ${items.map(row).join('') || `<div class="panel" style="text-align:center;color:var(--mu);padding:32px">No hay tareas en esta vista. Crea una con «+ Tarea».</div>`}
+  </div>`;
+}
+
+function teamView() {
+  return `<div class="wrap">
+    <div class="grid-2">
+      <div class="panel">
+        <h4>👥 Usuarios con acceso al CRM (${D.shared.length})</h4>
+        <p style="color:var(--mu);font-size:13px;margin-top:0">Cada persona que crea usuario con su Gmail puede recibir tareas, menciones con <b>@</b> e invitaciones de Google Calendar.</p>
+        ${D.shared.map(u => `
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)">
+            <div class="avatar">${u.photo ? `<img src="${esc(u.photo)}">` : esc(initials(u.n))}</div>
+            <div style="flex:1;min-width:0">
+              <b style="display:block">${esc(u.n)} ${curUser && curUser.email === u.email ? '<span class="tag ok">Tú</span>' : ''}</b>
+              <small style="color:var(--mu)">${esc(u.email)}</small>
+            </div>
+            <select data-role-email="${esc(u.email)}" style="width:auto;padding:5px 8px;font-size:12px">
+              <option value="Admin" ${u.role === 'Admin' ? 'selected' : ''}>Admin</option>
+              <option value="Editor" ${u.role === 'Editor' ? 'selected' : ''}>Editor</option>
+              <option value="Lector" ${u.role === 'Lector' ? 'selected' : ''}>Lector</option>
+            </select>
+            ${curUser && curUser.email !== u.email ? `<button type="button" class="x" data-rem-share="${esc(u.email)}" title="Quitar acceso">✕</button>` : ''}
+          </div>
+        `).join('') || `<p style="color:var(--mu)">Aún no hay usuarios compartidos.</p>`}
+      </div>
+
+      <div class="panel">
+        <h4>➕ Invitar compañero con Gmail</h4>
+        <form id="teamInviteInline">
+          <label>Nombre del integrante<input name="n" required placeholder="Ej. Diego Muñoz"></label>
+          <label>Correo Gmail<input name="email" type="email" required placeholder="diego@gmail.com"></label>
+          <label>Nivel de permiso
+            <select name="role">
+              <option value="Editor">Editor (crear y editar clientes/tareas)</option>
+              <option value="Admin">Administrador (control total)</option>
+              <option value="Lector">Lector (solo ver)</option>
+            </select>
+          </label>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn" style="flex:1">Dar acceso y enviar invitación</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>`;
+}
+
+const APPS_SCRIPT_CODE = `// PEGA ESTE CÓDIGO EN GOOGLE SHEETS -> Extensiones -> Apps Script
+// Luego haz clic en "Implementar" -> "Nueva implementación" -> "Aplicación web"
+// Ejecutar como: "Yo" | Quién tiene acceso: "Cualquier persona"
+
+function doGet(e) { return handle(e); }
+function doPost(e) { return handle(e); }
+
+function handle(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var db = ss.getSheetByName('_MOON_DB') || ss.insertSheet('_MOON_DB');
+    db.hideSheet();
+
+    if (e && e.postData && e.postData.contents) {
+      var body = JSON.parse(e.postData.contents);
+      if (body.action === 'save' && body.data) {
+        var raw = JSON.stringify(body.data);
+        db.clear();
+        for (var i = 0; i < raw.length; i += 45000) {
+          db.appendRow([raw.slice(i, i + 45000)]);
+        }
+        syncReadableSheets(ss, body.data);
+        return out({ ok: true, updatedAt: body.data.updatedAt });
+      }
+    }
+
+    var last = db.getLastRow();
+    if (!last) return out({ ok: true, data: null });
+    var chunks = db.getRange(1, 1, last, 1).getValues().map(function(r){ return r[0]; }).join('');
+    return out({ ok: true, data: chunks ? JSON.parse(chunks) : null });
+  } catch (err) {
+    return out({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function syncReadableSheets(ss, d) {
+  var etapas = ['Nuevo','Contactado','Reunión','Propuesta','Ganado','Perdido'];
+  var sc = ss.getSheetByName('Clientes') || ss.insertSheet('Clientes');
+  sc.clear();
+  var cRows = [['Nombre','Empresa','Email','Teléfono','Etapa','Valor CLP','Ejecutivo','Google Drive','Notas']];
+  (d.c || []).forEach(function(c){
+    cRows.push([c.n||'', c.e||'', c.m||'', c.t||'', etapas[c.s]||'', c.v||0, c.owner||'', c.drive||'', c.o||'']);
+  });
+  sc.getRange(1, 1, cRows.length, cRows[0].length).setValues(cRows);
+
+  var su = ss.getSheetByName('Usuarios_Gmail') || ss.insertSheet('Usuarios_Gmail');
+  su.clear();
+  var uRows = [['Nombre','Gmail','Rol','Fecha']];
+  (d.shared || []).forEach(function(u){ uRows.push([u.n||'', u.email||'', u.role||'', u.joinedAt||'']); });
+  su.getRange(1, 1, uRows.length, uRows[0].length).setValues(uRows);
+}
+
+function out(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+function googleView() {
+  return `<div class="wrap">
+    <div class="grid-auto" style="margin-bottom:16px">
+      <div class="panel">
+        <h4>✉️ Gmail · 📅 Calendar · 🎥 Meet · 📁 Drive</h4>
+        <p style="color:var(--mu);font-size:13px;margin-top:0">Integraciones directas listas para usar con tu cuenta <b>${esc(curUser ? curUser.email : 'Gmail')}</b>:</p>
+        <ul style="padding-left:18px;font-size:13px;color:var(--tx);line-height:1.7">
+          <li><b>Gmail en 1 clic:</b> Abre la redacción de Gmail con asunto y correo del cliente desde cada tarjeta o tabla.</li>
+          <li><b>Google Calendar:</b> Envía cualquier tarea o reunión a tu calendario invitando automáticamente a los colaboradores Gmail.</li>
+          <li><b>Google Drive:</b> Vincula carpetas de propuestas o contratos directamente en la ficha de cada cliente.</li>
+          <li><b>Google Meet:</b> Inicia videollamadas instantáneas desde la ficha del cliente o el Resumen.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h4>☁️ Opción 1 (Recomendada y Gratis): Sincronizar y Compartir vía Google Sheets</h4>
+        <p style="color:var(--mu);font-size:12.5px;margin-top:0">Conecta este archivo HTML directamente a una Hoja de Cálculo de tu Google Drive para guardar todo en la nube y compartir el CRM entre múltiples usuarios Gmail en distintos computadores:</p>
+        <ol style="padding-left:18px;font-size:12.5px;line-height:1.6">
+          <li>Crea una hoja en <a href="https://sheets.new" target="_blank" rel="noopener" style="color:var(--p);font-weight:700">sheets.new</a> y abre <b>Extensiones → Apps Script</b>.</li>
+          <li>Copia el código de abajo, pégalo y pulsa <b>Implementar → Nueva implementación → Aplicación web</b> (Acceso: <i>Cualquier persona</i>).</li>
+          <li>Pega aquí la URL generada y compártela con tus compañeros:</li>
+        </ol>
+        <label>URL de Aplicación Web de Google Apps Script
+          <input id="inpScriptUrl" type="url" value="${esc(gCfg.scriptUrl)}" placeholder="https://script.google.com/macros/s/.../exec">
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" id="btnSaveGoogleUrl">Guardar y Sincronizar Ahora</button>
+          <button type="button" class="ghost" id="btnPullGoogle">⬇️ Traer datos de Google</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h4 style="margin:0">📜 Código puente para Google Sheets (Apps Script)</h4>
+          <button type="button" class="ghost sm" id="btnCopyScript">📋 Copiar código</button>
+        </div>
+        <div class="code-box">${esc(APPS_SCRIPT_CODE)}</div>
+      </div>
+
+      <div class="panel">
+        <h4>🔥 Opción 2 (Avanzada): Google OAuth Oficial + Firebase Realtime</h4>
+        <p style="color:var(--mu);font-size:12.5px;margin-top:0">Si alojas este archivo en un servidor web o <code>localhost</code>, pega tu objeto JSON <code>firebaseConfig</code> (con Google Sign-In y Cloud Firestore activados) para sincronización instantánea en tiempo real:</p>
+        <label>ID del Espacio de Trabajo Compartido
+          <input id="inpWsId" value="${esc(gCfg.workspaceId || 'principal')}" placeholder="ej. ventas-moon-2026">
+        </label>
+        <label>Configuración JSON de Firebase (opcional)
+          <textarea id="inpFbCfg" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'>${esc(typeof gCfg.firebaseConfig === 'string' ? gCfg.firebaseConfig : JSON.stringify(gCfg.firebaseConfig || ''))}</textarea>
+        </label>
+        <button type="button" class="ghost" id="btnSaveFb">Guardar configuración Firebase</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+const help = () => `<div class="wrap">
+  <div class="panel">
+    <h4>🚀 Cómo aprovechar MOON CRM al máximo</h4>
+    <div class="grid-auto" style="margin-top:12px">
+      <div>
+        <b>1. Usuarios con Gmail y Compartir CRM</b>
+        <p style="color:var(--mu);font-size:13px">Cada integrante ingresa con su correo <code>@gmail.com</code>. Desde el botón <b>Compartir</b> puedes autorizar nuevos correos Gmail, asignarles rol (Admin, Editor o Lector) y enviarles invitación directa por Gmail.</p>
+      </div>
+      <div>
+        <b>2. Nube multi-computador con Google</b>
+        <p style="color:var(--mu);font-size:13px">En <b>Vincular Google</b> conecta una hoja de Google Sheets en 2 minutos (sin servidores de pago). Así todos los usuarios que entren con su Gmail verán y editarán exactamente los mismos clientes y tareas.</p>
+      </div>
+      <div>
+        <b>3. Embudo Kanban y Clientes</b>
+        <p style="color:var(--mu);font-size:13px">Arrastra las tarjetas entre etapas. Usa los íconos rápidos ✉️ (Gmail), 📅 (Google Calendar) y 📁 (Google Drive) directamente en cada cliente.</p>
+      </div>
+      <div>
+        <b>4. Tareas colaborativas</b>
+        <p style="color:var(--mu);font-size:13px">Asigna responsable (★) y colaboradores, sube archivos, arma checklists, comenta etiquetando con <b>@</b> y envía la tarea a Google Calendar con invitados incluidos.</p>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+function render() {
+  const t = today(), n = D.r.filter(r => !r.done && r.d && r.d <= t).length;
+  $('#bad').textContent = n;
+  $('#bad').hidden = !n;
+  $('#ban').innerHTML = n && view !== 'rem'
+    ? `<button class="ban" data-v="rem"><span>⚡ Tienes <b>${n} tarea${n > 1 ? 's' : ''}</b> para hoy o vencida${n > 1 ? 's' : ''}.</span><span style="color:var(--p)">Revisar ahora →</span></button>`
+    : '';
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.v == view));
+  $('#ttl').textContent = TI[view] || 'MOON CRM';
+  $('#searchWrap').hidden = !['board', 'list'].includes(view);
+  $('#add').textContent = view === 'rem' ? '+ Tarea' : '+ Cliente';
+  renderTeamStack();
+
+  $('#main').innerHTML =
+    view === 'dash' ? dashView() :
+    view === 'board' ? board() :
+    view === 'list' ? list() :
+    view === 'rem' ? rems() :
+    view === 'team' ? teamView() :
+    view === 'google' ? googleView() :
+    help();
+}
+
+/* =========================================================
+   CLIENTES: CREACIÓN, EDICIÓN Y VÍNCULOS GOOGLE
+   ========================================================= */
+function populateOwnerSelect(selected) {
+  const opts = [`<option value="">Sin asignar</option>`].concat(
+    D.shared.map(u => `<option value="${esc(u.email)}" ${selected === u.email ? 'selected' : ''}>${esc(u.n)} (${esc(u.email)})</option>`)
+  );
+  $('#f').elements.owner.innerHTML = opts.join('');
+}
+
+function openC(id) {
+  const c = D.c.find(x => x.id == id) || {}, f = $('#f').elements;
+  ed = c.id || null;
+  $('#dt').textContent = ed ? 'Editar cliente' : 'Nuevo cliente';
+  ['n', 'e', 'm', 't', 'v', 'o', 'drive'].forEach(k => { if (f[k]) f[k].value = c[k] ?? ''; });
+  f.s.value = c.s ?? 0;
+  populateOwnerSelect(c.owner || (curUser ? curUser.email : ''));
+  $('#del').hidden = !ed;
+
+  const bar = $('#clientGoogleBar');
+  if (ed) {
+    bar.hidden = false;
+    $('#cgMail').href = gmailComposeUrl(c.m || '', `Seguimiento - ${c.e || c.n}`);
+    $('#cgCal').href = gcalEventUrl({
+      title: `Reunión con ${c.n}${c.e ? ' (' + c.e + ')' : ''}`,
+      date: today(),
+      details: c.o || '',
+      guests: [c.m, curUser ? curUser.email : '']
+    });
+    const drv = $('#cgDrive');
+    if (c.drive) { drv.hidden = false; drv.href = c.drive; } else drv.hidden = true;
+  } else {
+    bar.hidden = true;
+  }
+  $('#dlg').showModal();
+}
+
+$('#f').onsubmit = e => {
+  e.preventDefault();
+  if (!canEdit()) return;
+  const f = e.target.elements, g = k => (f[k] ? f[k].value : '');
+  const o = {
+    n: g('n').trim(),
+    e: g('e').trim(),
+    m: g('m').trim(),
+    t: g('t').trim(),
+    v: +g('v') || 0,
+    s: +g('s'),
+    owner: g('owner').trim(),
+    drive: g('drive').trim(),
+    o: g('o').trim()
+  };
+  if (ed) Object.assign(D.c.find(x => x.id == ed), o);
+  else D.c.push({ id: uid(), ...o });
+  save();
+  $('#dlg').close();
+  render();
+  toast(ed ? '✅ Cliente actualizado' : '✅ Cliente creado');
+};
+
+$('#cx').onclick = () => $('#dlg').close();
+$('#del').onclick = () => {
+  if (!canEdit()) return;
+  if (confirm('¿Eliminar este cliente y sus tareas asociadas?')) {
+    D.c = D.c.filter(x => x.id != ed);
+    D.r = D.r.filter(r => r.c != ed);
+    save();
+    $('#dlg').close();
+    render();
+    toast('🗑️ Cliente eliminado');
+  }
+};
+
+$('#add').onclick = () => view === 'rem' ? openT() : openC();
+$('#q').oninput = e => { q = e.target.value.toLowerCase(); if (['board', 'list'].includes(view)) render(); };
+$('#syncBtn').onclick = () => { view = 'google'; render(); };
+
+/* =========================================================
+   COMPARTIR CRM CON OTROS USUARIOS GMAIL
+   ========================================================= */
+function inviteGmailUser(name, email, role) {
+  if (!canEdit()) return;
+  const em = email.trim().toLowerCase();
+  const nm = name.trim();
+  if (!em || !nm) return;
+  const ex = D.shared.find(x => x.email.toLowerCase() === em);
+  if (ex) {
+    ex.role = role || ex.role;
+    ex.n = nm;
+  } else {
+    const id = uid();
+    D.shared.push({ id, n: nm, email: em, role: role || 'Editor', joinedAt: today() });
+    if (!D.m.find(m => (m.email || '').toLowerCase() === em)) {
+      D.m.push({ id, n: nm, email: em });
+    }
+  }
+  save();
+  renderTeamStack();
+  toast(`🤝 Acceso otorgado a ${em}`);
+}
+
+function renderShareModal() {
+  $('#shareList').innerHTML = D.shared.map(u => `
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--bd)">
+      <div class="avatar sm">${esc(initials(u.n))}</div>
+      <div style="flex:1;min-width:0">
+        <b style="font-size:13px">${esc(u.n)}</b>
+        <small style="display:block;color:var(--mu)">${esc(u.email)}</small>
+      </div>
+      <span class="tag">${esc(u.role)}</span>
+      <a class="ghost sm" style="text-decoration:none" target="_blank" rel="noopener"
+         href="${esc(gmailComposeUrl(u.email, 'Invitación a nuestro MOON CRM', 'Hola ' + u.n + ',\n\nTe he compartido acceso a nuestro MOON CRM con tu cuenta ' + u.email + '.' + (gCfg.scriptUrl ? '\n\nAl abrir el archivo MOON CRM e iniciar sesión con tu Gmail, pega esta URL de conexión compartida:\n' + gCfg.scriptUrl : '\n\nIngresa con tu correo Gmail para colaborar.')))}">✉️ Invitar por Gmail</a>
+    </div>
+  `).join('');
+
+  $('#shareCloudHint').textContent = gCfg.scriptUrl
+    ? 'Conectado a Google Sheets Cloud. Cualquier persona de esta lista podrá sincronizar los datos pegando tu URL compartida al crear su usuario.'
+    : 'Actualmente estás en Modo Local. Para que los usuarios invitados vean cambios desde otros computadores, vincula una hoja de Google Sheets en "Configurar Google Cloud / Sheets".';
+}
+
+$('#btnShare').onclick = () => {
+  renderShareModal();
+  $('#shareDlg').showModal();
+};
+
+$('#shareForm').onsubmit = e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  inviteGmailUser(f.n.value, f.email.value, f.role.value);
+  f.reset();
+  renderShareModal();
+  if (view === 'team') render();
+};
+
+$('#btnCopyInvite').onclick = () => {
+  const txt = `Hola equipo,\nYa tienen acceso a MOON CRM con su cuenta Gmail.` +
+    (gCfg.scriptUrl ? `\nURL de sincronización compartida:\n${gCfg.scriptUrl}` : '');
+  navigator.clipboard.writeText(txt).then(() => toast('📋 Texto de invitación copiado al portapapeles'));
+};
+
+$('#btnGoGoogleCfg').onclick = () => {
+  $('#shareDlg').close();
+  view = 'google';
+  render();
+};
+
+/* =========================================================
+   DELEGACIÓN GLOBAL DE EVENTOS
+   ========================================================= */
+document.addEventListener('click', e => {
+  const T = e.target;
+  if (T.closest('[data-stop]')) return;
+
+  const v = T.closest('[data-v]');
+  if (v) { view = v.dataset.v; render(); return; }
+
+  const sf = T.closest('[data-sf]');
+  if (sf) { stageFilter = sf.dataset.sf; render(); return; }
+
+  const tf = T.closest('[data-tf]');
+  if (tf) { taskFilter = tf.dataset.tf; render(); return; }
+
+  const c = T.closest('[data-id]');
+  if (c) { openC(c.dataset.id); return; }
+
+  const d = T.closest('[data-rd]');
+  if (d) {
+    if (!canEdit()) return;
+    if (confirm('¿Eliminar esta tarea?')) {
+      D.r = D.r.filter(r => r.id != d.dataset.rd);
+      save();
+      render();
+    }
+    return;
+  }
+
+  if (T.dataset.r) { done(T.dataset.r, T.checked); return; }
+
+  const tr = T.closest('[data-t]');
+  if (tr) { openT(tr.dataset.t); return; }
+
+  const remSh = T.closest('[data-rem-share]');
+  if (remSh) {
+    if (!canEdit()) return;
+    const em = remSh.dataset.remShare;
+    if (confirm(`¿Quitar acceso a ${em}?`)) {
+      D.shared = D.shared.filter(u => u.email !== em);
+      save();
+      render();
+    }
+    return;
+  }
+
+  if (T.id === 'btnCopyScript') {
+    navigator.clipboard.writeText(APPS_SCRIPT_CODE).then(() => toast('📋 Código Apps Script copiado'));
+  }
+  if (T.id === 'btnSaveGoogleUrl') {
+    gCfg.scriptUrl = ($('#inpScriptUrl').value || '').trim();
+    localStorage.setItem(K_CFG, JSON.stringify(gCfg));
+    if (gCfg.scriptUrl) {
+      pushToCloud().then(() => toast('☁️ Vinculado y sincronizado con Google Sheets'));
+    } else {
+      setSyncUI('local', 'Modo Local');
+      toast('Modo local activado');
+    }
+  }
+  if (T.id === 'btnPullGoogle') {
+    gCfg.scriptUrl = ($('#inpScriptUrl').value || '').trim();
+    localStorage.setItem(K_CFG, JSON.stringify(gCfg));
+    pullFromCloud(false);
+  }
+  if (T.id === 'btnSaveFb') {
+    gCfg.workspaceId = ($('#inpWsId').value || 'principal').trim();
+    gCfg.firebaseConfig = ($('#inpFbCfg').value || '').trim();
+    localStorage.setItem(K_CFG, JSON.stringify(gCfg));
+    initFirebaseIfConfigured().then(ok => toast(ok ? '🔥 Firebase Google Cloud conectado' : 'Configuración guardada'));
+  }
+});
+
+document.addEventListener('change', e => {
+  const sel = e.target.closest('[data-role-email]');
+  if (sel) {
+    if (!canEdit()) { render(); return; }
+    const u = D.shared.find(x => x.email === sel.dataset.roleEmail);
+    if (u) { u.role = sel.value; save(); toast('Rol actualizado a ' + u.role); }
+  }
+});
+
+document.addEventListener('submit', e => {
+  if (e.target.id === 'teamInviteInline') {
+    e.preventDefault();
+    const f = e.target.elements;
+    const email = f.email.value.trim();
+    const name = f.n.value.trim();
+    inviteGmailUser(name, email, f.role.value);
+    window.open(gmailComposeUrl(email, 'Invitación a MOON CRM', `Hola ${name},\n\nTe compartí acceso a nuestro MOON CRM con tu cuenta ${email}.` + (gCfg.scriptUrl ? `\nURL de conexión Google:\n${gCfg.scriptUrl}` : '')), '_blank');
+    f.reset();
+    render();
+  }
+});
+
+$('#burger').onclick = () => $('#side').classList.toggle('closed');
+
+/* =========================================================
+   TAREAS: MODAL COMPLETO + COLABORADORES + GOOGLE CALENDAR
+   ========================================================= */
+const mention = t => {
+  let h = esc(t);
+  D.m.slice().sort((a, b) => b.n.length - a.n.length).forEach(m => {
+    h = h.split('@' + esc(m.n)).join('<span class="mn">@' + esc(m.n) + '</span>');
+  });
+  return h;
+};
+
+function openT(id) {
+  const r = D.r.find(x => x.id == id);
+  const myM = curUser ? D.m.find(m => (m.email || '').toLowerCase() === curUser.email.toLowerCase()) : null;
+  TK = r ? JSON.parse(JSON.stringify(r)) : {
+    id: null, x: '', d: today(), c: '', done: false,
+    m: myM ? [myM.id] : [], resp: myM ? myM.id : ''
+  };
+  TK.m = TK.m || []; TK.k = TK.k || []; TK.f = TK.f || []; TK.o = TK.o || [];
+  TK.rec = TK.rec || ''; TK.resp = TK.resp || '';
+  $('#tt').textContent = r ? 'Editar tarea' : 'Nueva tarea';
+  $('#tdel').hidden = !r;
+  $('#tb').innerHTML = '';
+  tdr();
+  $('#tdlg').showModal();
+}
+
+$('#btnTaskGCal').onclick = () => {
+  if (!TK) return;
+  window.open(taskGCalLink(TK), '_blank');
+};
+
+function tdr() {
+  const ct = $('#ct') ? $('#ct').value : '';
+  const myM = curUser ? D.m.find(m => (m.email || '').toLowerCase() === curUser.email.toLowerCase()) : null;
+  const ca = $('#ca') ? $('#ca').value : (myM ? myM.id : '');
+
+  $('#tb').innerHTML = `
+    <label>Título de la tarea *<input data-k="x" value="${esc(TK.x)}" placeholder="Ej. Enviar cotización final y agendar revisión" required></label>
+    <div class="g2">
+      <label>Fecha límite<input data-k="d" type="date" value="${TK.d}" required></label>
+      <label>Repetición automática<select data-k="rec">${REC.map(([k, n]) => `<option value="${k}" ${TK.rec == k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    </div>
+    <label>Cliente vinculado<select data-k="c"><option value="">Sin cliente específico</option>${D.c.map(c => `<option value="${c.id}" ${TK.c == c.id ? 'selected' : ''}>${esc(c.n)}${c.e ? ' · ' + esc(c.e) : ''}</option>`).join('')}</select></label>
+
+    <h5>Responsable y colaboradores Gmail <small style="color:var(--mu);font-weight:500">(★ marca al responsable)</small></h5>
+    <div class="chips">
+      ${D.m.map(m => `
+        <span class="chip ${TK.m.includes(m.id) ? 'on' : ''}" data-mt="${m.id}" title="${esc(m.email || m.n)}">
+          ${esc(m.n)}
+          <button type="button" class="st ${TK.resp == m.id ? 'on' : ''}" data-star="${m.id}" title="Marcar como responsable">${TK.resp == m.id ? '★' : '☆'}</button>
+        </span>`).join('')}
+      <button type="button" class="ghost sm" id="nm">+ Miembro Gmail</button>
+    </div>
+
+    <h5>Archivos adjuntos</h5>
+    ${TK.f.map((f, i) => `<div class="fl">📎 <a href="${f.u}" download="${esc(f.n)}" style="color:var(--p);font-weight:600">${esc(f.n)}</a><span class="sp"></span><button type="button" class="x" data-fd="${i}">✕</button></div>`).join('')}
+    <input type="file" id="fi" multiple>
+
+    <h5>Checklist ${TK.k.length ? `(${TK.k.filter(k => k.v).length}/${TK.k.length})` : ''}</h5>
+    ${TK.k.map((k, i) => `<div class="ck"><input type="checkbox" data-kc="${i}" ${k.v ? 'checked' : ''}><span style="flex:1;${k.v ? 'text-decoration:line-through;color:var(--mu)' : ''}">${esc(k.t)}</span><button type="button" class="x" data-kd="${i}">✕</button></div>`).join('')}
+    <div class="acts" style="margin-top:6px"><input id="ki" placeholder="Agregar subtarea al checklist..." style="flex:1"><button type="button" class="ghost sm" id="ka">+ Agregar</button></div>
+
+    <h5>Comentarios del equipo</h5>
+    ${TK.o.map(m => `<div class="cm"><small><b>${esc(mn(m.a) || m.authorName || 'Equipo')}</b> · ${esc(m.at)}</small><div>${mention(m.t)}</div></div>`).join('')}
+    <textarea id="ct" rows="2" placeholder="Escribe un comentario... Usa @ para mencionar a un usuario"></textarea>
+    <div id="sg"></div>
+    <div class="acts" style="margin-top:8px">
+      ${D.m.length ? `<select id="ca" style="flex:1">${D.m.map(m => `<option value="${m.id}">Comentar como ${esc(m.n)}${m.email ? ' (' + esc(m.email) + ')' : ''}</option>`).join('')}</select>` : ''}
+      <button type="button" class="ghost sm" id="cs">💬 Publicar comentario</button>
+    </div>`;
+
+  $('#ct').value = ct;
+  if (ca && $('#ca')) $('#ca').value = ca;
+}
+
+function addK() {
+  const v = $('#ki').value.trim();
+  if (v) { TK.k.push({ t: v, v: false }); tdr(); $('#ki').focus(); }
+}
+function sug(ta) {
+  const m = /@([^@\n]*)$/.exec(ta.value.slice(0, ta.selectionStart)), g = $('#sg');
+  if (!m) { g.innerHTML = ''; return; }
+  const qm = m[1].toLowerCase();
+  g.innerHTML = D.m.filter(x => x.n.toLowerCase().includes(qm)).slice(0, 5)
+    .map(x => `<div data-sg="${x.id}">@${esc(x.n)} ${x.email ? `<small style="color:var(--mu)">(${esc(x.email)})</small>` : ''}</div>`).join('');
+}
+function pick(id) {
+  const ta = $('#ct'), p = ta.selectionStart, m = /@([^@\n]*)$/.exec(ta.value.slice(0, p));
+  if (!m) return;
+  const ins = '@' + mn(id) + ' ';
+  ta.value = ta.value.slice(0, m.index) + ins + ta.value.slice(p);
+  ta.selectionStart = ta.selectionEnd = m.index + ins.length;
+  $('#sg').innerHTML = '';
+  ta.focus();
+}
+
+const TD = $('#tdlg');
+TD.addEventListener('input', e => {
+  const k = e.target.dataset.k;
+  if (k) TK[k] = e.target.value;
+  if (e.target.id == 'ct') sug(e.target);
+});
+TD.addEventListener('keydown', e => {
+  if (e.key == 'Enter' && e.target.id == 'ki') { e.preventDefault(); addK(); }
+});
+TD.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id == 'fi') {
+    [...t.files].forEach(f => {
+      if (f.size > 1.5e6) { toast('⚠️ ' + f.name + ' supera 1,5 MB (súbelo a Google Drive).'); return; }
+      const r = new FileReader();
+      r.onload = () => { TK.f.push({ n: f.name, u: r.result }); tdr(); };
+      r.readAsDataURL(f);
+    });
+  }
+  if (t.dataset.kc != null) { TK.k[+t.dataset.kc].v = t.checked; tdr(); }
+});
+TD.addEventListener('click', e => {
+  const t = e.target;
+  const s = t.closest('[data-star]');
+  if (s) {
+    const id = s.dataset.star;
+    TK.resp = TK.resp == id ? '' : id;
+    if (TK.resp && !TK.m.includes(id)) TK.m.push(id);
+    tdr();
+    return;
+  }
+  const m = t.closest('[data-mt]');
+  if (m) {
+    const id = m.dataset.mt;
+    if (TK.m.includes(id)) { TK.m = TK.m.filter(x => x != id); if (TK.resp == id) TK.resp = ''; }
+    else TK.m.push(id);
+    tdr();
+    return;
+  }
+  const g = t.closest('[data-sg]');
+  if (g) { pick(g.dataset.sg); return; }
+  if (t.dataset.fd != null) { TK.f.splice(+t.dataset.fd, 1); tdr(); }
+  if (t.dataset.kd != null) { TK.k.splice(+t.dataset.kd, 1); tdr(); }
+  if (t.id == 'ka') addK();
+  if (t.id == 'nm') {
+    const n = (prompt('Nombre del integrante:') || '').trim();
+    if (!n) return;
+    const em = (prompt('Correo Gmail del integrante (opcional, para invitaciones Calendar):') || '').trim().toLowerCase();
+    const id = uid();
+    D.m.push({ id, n, email: em });
+    if (em && !D.shared.find(u => u.email === em)) {
+      D.shared.push({ id, n, email: em, role: 'Editor', joinedAt: today() });
+    }
+    TK.m.push(id);
+    save();
+    tdr();
+    renderTeamStack();
+  }
+  if (t.id == 'cs') {
+    const x = $('#ct').value.trim();
+    if (x) {
+      TK.o.push({
+        a: $('#ca') ? $('#ca').value : '',
+        authorName: curUser ? curUser.name : 'Yo',
+        t: x,
+        at: nowS()
+      });
+      $('#ct').value = '';
+      tdr();
+    }
+  }
+});
+
+$('#tf').onsubmit = e => {
+  e.preventDefault();
+  if (!canEdit()) return;
+  TK.x = TK.x.trim();
+  if (!TK.x) return;
+  if (TK.id) D.r[D.r.findIndex(r => r.id == TK.id)] = TK;
+  else { TK.id = uid(); D.r.push(TK); }
+  save();
+  TD.close();
+  render();
+  toast('✅ Tarea guardada');
+};
+$('#tcx').onclick = () => TD.close();
+$('#tdel').onclick = () => {
+  if (!canEdit()) return;
+  if (confirm('¿Eliminar esta tarea?')) {
+    D.r = D.r.filter(r => r.id != TK.id);
+    save();
+    TD.close();
+    render();
+  }
+};
+
+/* =========================================================
+   DRAG & DROP EN TABLERO KANBAN
+   ========================================================= */
+document.addEventListener('dragstart', e => {
+  const c = e.target.closest('.card');
+  if (c) { drag = c.dataset.id; e.dataTransfer.setData('text/plain', drag); e.dataTransfer.effectAllowed = 'move'; }
+});
+document.addEventListener('dragover', e => {
+  const c = e.target.closest('.col');
+  if (c && drag) { e.preventDefault(); document.querySelectorAll('.col').forEach(x => x.classList.toggle('over', x == c)); }
+});
+document.addEventListener('drop', e => {
+  const c = e.target.closest('.col');
+  if (c && drag) {
+    e.preventDefault();
+    if (!canEdit()) return;
+    const item = D.c.find(x => x.id == drag);
+    if (item) { item.s = +c.dataset.s; save(); render(); }
+    drag = null;
+  }
+});
+document.addEventListener('dragend', () => {
+  drag = null;
+  document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+});
+
+/* =========================================================
+   EXPORTACIÓN EXCEL (.XLSX NATIVO) Y RESPALDO JSON
+   ========================================================= */
+const enc = new TextEncoder();
+const crcT = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc = b => { let c = -1; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+function zip(files) {
+  const parts = [], cen = []; let off = 0;
+  for (const [n, s] of files) {
+    const nb = enc.encode(n), d = enc.encode(s), c = crc(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(12, 33, true); h.setUint32(14, c, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nb.length, true);
+    const e = new DataView(new ArrayBuffer(46));
+    e.setUint32(0, 0x02014b50, true); e.setUint16(4, 20, true); e.setUint16(6, 20, true); e.setUint16(14, 33, true); e.setUint32(16, c, true); e.setUint32(20, d.length, true); e.setUint32(24, d.length, true); e.setUint16(28, nb.length, true); e.setUint32(42, off, true);
+    parts.push(h.buffer, nb, d); cen.push(e.buffer, nb); off += 30 + nb.length + d.length;
+  }
+  const cs = cen.reduce((a, b) => a + b.byteLength, 0), z = new DataView(new ArrayBuffer(22));
+  z.setUint32(0, 0x06054b50, true); z.setUint16(8, files.length, true); z.setUint16(10, files.length, true); z.setUint32(12, cs, true); z.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, z.buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', RN = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', PR = 'http://schemas.openxmlformats.org/package/2006/relationships', CT = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+const xe = s => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+const sheet = rows => `${H}<worksheet xmlns="${NS}"><cols><col min="1" max="11" width="24" customWidth="1"/></cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, j) => { const a = String.fromCharCode(65 + j) + (i + 1); return typeof v == 'number' ? `<c r="${a}"><v>${v}</v></c>` : `<c r="${a}" t="inlineStr"${i ? '' : ' s="1"'}><is><t>${xe(v)}</t></is></c>`; }).join('')}</row>`).join('')}</sheetData></worksheet>`;
+
+$('#xl').onclick = () => {
+  const c = [['Nombre', 'Empresa', 'Email', 'Teléfono', 'Etapa', 'Valor (CLP)', 'Ejecutivo Gmail', 'Google Drive', 'Notas', 'Próxima tarea']].concat(
+    D.c.map(x => { const n = nextR(x.id); return [x.n, x.e, x.m, x.t, ST[x.s][0], +x.v || 0, x.owner || '', x.drive || '', x.o, n ? fd(n.d) + ' · ' + n.x : '']; })
+  );
+  const r = [['Tarea', 'Fecha', 'Cliente', 'Responsable', 'Colaboradores', 'Se repite', 'Checklist', 'Archivos', 'Estado']].concat(
+    D.r.slice().sort((a, b) => a.d > b.d ? 1 : -1).map(x => {
+      const k = x.k || [];
+      return [x.x, x.d ? fd(x.d) : '', cname(x.c), mn(x.resp), (x.m || []).filter(i => i != x.resp).map(mn).join(', '), RC[x.rec || ''], k.length ? k.filter(i => i.v).length + '/' + k.length : '', String((x.f || []).length), x.done ? 'Hecha' : 'Pendiente'];
+    })
+  );
+  const u = [['Nombre', 'Correo Gmail', 'Rol', 'Fecha Ingreso']].concat(
+    D.shared.map(x => [x.n, x.email, x.role, x.joinedAt || ''])
+  );
+  const files = [
+    ['[Content_Types].xml', `${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="${CT}worksheet+xml"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="${CT}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/></Types>`],
+    ['_rels/.rels', `${H}<Relationships xmlns="${PR}"><Relationship Id="rId1" Type="${RN}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `${H}<workbook xmlns="${NS}" xmlns:r="${RN}"><sheets><sheet name="Clientes" sheetId="1" r:id="rId1"/><sheet name="Tareas" sheetId="2" r:id="rId2"/><sheet name="Equipo_Gmail" sheetId="3" r:id="rId3"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `${H}<Relationships xmlns="${PR}"><Relationship Id="rId1" Type="${RN}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${RN}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${RN}/worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="${RN}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', `${H}<styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>`],
+    ['xl/worksheets/sheet1.xml', sheet(c)],
+    ['xl/worksheets/sheet2.xml', sheet(r)],
+    ['xl/worksheets/sheet3.xml', sheet(u)]
+  ];
+  dl(zip(files), `MOON-CRM-${today()}.xlsx`);
+  toast('📊 Archivo Excel exportado');
+};
+
+function dl(b, n) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = n;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1e3);
+}
+
+$('#bk').onclick = () => {
+  dl(new Blob([JSON.stringify(D, null, 2)], { type: 'application/json' }), `MOON-respaldo-${today()}.json`);
+  toast('💾 Respaldo JSON descargado');
+};
+$('#rs').onclick = () => $('#imp').click();
+$('#imp').onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  f.text().then(t => {
+    try {
+      const d = JSON.parse(t);
+      if (!Array.isArray(d.c) || !Array.isArray(d.r)) throw 0;
+      if (confirm('Esto reemplazará los datos actuales por el respaldo seleccionado. ¿Continuar?')) {
+        D = Object.assign({ c: [], r: [], m: [], shared: [] }, d);
+        if (curUser) syncMemberFromUser(curUser);
+        save();
+        render();
+        toast('✅ Respaldo restaurado correctamente');
+      }
+    } catch {
+      toast('⛔ El archivo no es un respaldo válido de MOON CRM.');
+    }
+  });
+  e.target.value = '';
+};
+
+/* Arranque */
+renderAuthGate();
+render();
+if (gCfg.firebaseConfig) initFirebaseIfConfigured();
+if (curUser && gCfg.scriptUrl) pullFromCloud(true);
+</script>
+</body>
+</html>
